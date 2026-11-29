@@ -1,5 +1,5 @@
-# 把仓库内容同步到 DSH 运行时技能目录
-# 用途：不能做 junction 时的替代方案（DSH 运行时目录被占用，无法重命名）
+# Sync the repo into the DSH runtime skill directory.
+# Fallback for when a junction cannot be created (the live directory is held open by DSH).
 param(
     [string]$Repo = "D:\xjl\program\dsh-superagent\three-tier",
     [string]$Live = "$env:USERPROFILE\.dsh\skills\three-tier"
@@ -11,8 +11,8 @@ New-Item -ItemType Directory -Force "$Live\references" | Out-Null
 
 Copy-Item "$Repo\SKILL.md" "$Live\SKILL.md" -Force
 Get-ChildItem "$Repo\references" -Filter *.md |
-    Where-Object { $_.Name -notin @('deploy-models.md', 'deploy-models.example.md') } |
+    Where-Object { $_.Name -ne 'deploy-models.md' -and $_.Name -ne 'deploy-models.example.md' } |
     ForEach-Object { Copy-Item $_.FullName "$Live\references\" -Force }
 
-# deploy-models.md 只保留运行时那一份（含本机真实配置），仓库里的模板不覆盖它
+# deploy-models.md stays live-only (real local config); repo copy is gitignored/example.
 Write-Host "synced: $Repo -> $Live"
