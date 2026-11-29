@@ -58,3 +58,8 @@ Copy-Item -Recurse . "$env:USERPROFILE\.dsh\skills\three-tier"
 仓库里发布的是模板 `references/deploy-models.example.md`（`<...>` 占位符），**不含任何内部端点或账号**。
 
 部署时复制一份成 `references/deploy-models.md` 并填入你环境真实的 provider 与模型 id；该文件已在 `.gitignore` 里，不会被提交回本仓库。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
+
