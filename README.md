@@ -1,4 +1,4 @@
-# three-tier — 三层分工（DeepSeek Harness Skill）
+﻿# three-tier — 三层分工（DeepSeek Harness Skill）
 
 把「谁判断、谁执行、谁验收」分开：
 
@@ -55,4 +55,6 @@ Copy-Item -Recurse . "$env:USERPROFILE\.dsh\skills\three-tier"
 
 ## 关于 deploy-models.md
 
-仓库里是**模板**（`<...>` 占位符）。部署时复制一份填成你环境真实的 provider 与模型 id；不要把内部端点与账号提交回本仓库。
+仓库里发布的是模板 `references/deploy-models.example.md`（`<...>` 占位符），**不含任何内部端点或账号**。
+
+部署时复制一份成 `references/deploy-models.md` 并填入你环境真实的 provider 与模型 id；该文件已在 `.gitignore` 里，不会被提交回本仓库。
