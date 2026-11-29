@@ -1,4 +1,4 @@
-﻿# three-tier — 三层分工（DeepSeek Harness Skill）
+# three-tier — 三层分工（DeepSeek Harness Skill）
 
 把「谁判断、谁执行、谁验收」分开：
 
@@ -46,18 +46,20 @@ Copy-Item -Recurse . "$env:USERPROFILE\.dsh\skills\three-tier"
 | `references/memory.md` | 四契约文件、三层记忆、体积预算 |
 | `references/templates.md` | PROJECT / DECISIONS / ARTIFACTS / handoff 骨架 |
 | `references/notify.md` | 跨会话通知：先落盘再通知 |
-| `references/deploy-models.md` | （模板）模型档位、账号池、回退链 |
+| `references/deploy-models.example.md` | 模型档位模板（账号池、回退链） |
 
 ## 两个要点
 
 1. **接口先定稿**：schema/字段表/API 必须先完成并被消费方确认，再开下游——否则下游建好又得重建。
 2. **先落盘再通知**：跨会话叫醒前，先把要读的文件写完并确认非空，通知正文只给路径。
 
-## 关于 deploy-models.md
+## 配置模型档位
 
-仓库里发布的是模板 `references/deploy-models.example.md`（`<...>` 占位符），**不含任何内部端点或账号**。
+`references/deploy-models.md` 是本地配置文件，不在仓库里。首次使用：
 
-部署时复制一份成 `references/deploy-models.md` 并填入你环境真实的 provider 与模型 id；该文件已在 `.gitignore` 里，不会被提交回本仓库。
+1. 复制 `references/deploy-models.example.md` 为 `references/deploy-models.md`；
+2. 把其中的 `<...>` 占位符换成你的 provider 与模型 id；
+3. 新会话生效（当前会话不会热更新）。
 
 ## License
 
